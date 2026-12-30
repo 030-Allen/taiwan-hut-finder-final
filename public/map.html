@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山屋有位｜台灣山屋地圖</title>
+<meta name="description" content="從台灣地形圖搜尋山屋、避難設施與園區住宿，查看每日床位餘額、申請狀態與管理單位資訊。">
+<link rel="icon" href="/hut.svg"><link rel="stylesheet" href="/map.css"><link rel="stylesheet" href="/apply.css">
+<link rel="stylesheet" href="/reservations.css">
+<script type="module" src="/main.js"></script>
+</head>
+<body>
+<main class="atlas">
+<aside class="aPanel" aria-label="山屋查詢">
+<header class="aHero">
+<div class="heroBar"><a style="text-decoration:none" href="/" id="wordmark"><svg viewBox="0 0 48 48" width="32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 32 16 13l6 10 6-13 15 22M15 30l9-7 9 7m-15-2v9h12v-9M24 37v-5"/></svg>回首頁 ↗</a>
+<button id="back" hidden></button>
+<div class="actions"><button id="history"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4m8-4v4M8 11h8m-8 5h6"/></svg>我的訂單</button><button id="account" aria-label="申請人資料" title="申請人資料"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>資料</span></button></div></div>
+<h1 id="heading">山屋有位</h1>
+<p id="intro" aria-live="polite">正在載入山屋地圖…</p>
+</header>
+<div id="filters">
+<div class="aSearch"><span data-icon="search"></span><input id="query" placeholder="搜尋縣市或山屋名稱" aria-label="搜尋縣市或山屋名稱" autocomplete="off" enterkeyhint="search"><button id="clear" aria-label="清除搜尋" data-icon="x" hidden></button></div>
+<button id="findBeds" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg><span><b>依日期、人數找空床</b><small>官方資料</small></span><span data-icon="right"></span></button>
+<div class="aKinds" role="group" aria-label="設施類型">
+<button data-kind="" class="active">全部</button><button data-kind="登山山屋">山屋</button><button data-kind="避難設施">避難</button><button data-kind="園區住宿">園區住宿</button>
+</div>
+<div class="aTitle"><span id="title">依縣市探索</span><small id="count" aria-live="polite">設施數量</small></div>
+</div>
+<div class="aList" id="list"></div>
+<div class="aDetail" id="detail" hidden></div>
+<div class="foot"><button id="priceList">住宿費用一覽 <span>50 處住宿　›</span></button></div>
+</aside>
+<section class="aMap" aria-label="互動地圖">
+<canvas aria-label="台灣互動地形圖，亦可使用清單選取地點"></canvas>
+<button class="backAll" id="home" hidden><span data-icon="left"></span>全台地圖</button>
+<div class="wheelCue"><svg width="17" height="21" viewBox="0 0 18 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="1.5" width="14" height="21" rx="7"/><path d="M9 6v4" stroke-width="2.4" stroke-linecap="round"/></svg><span id="cue"></span></div>
+<div class="legend" hidden><i></i>山屋<i></i>避難<i></i>園區住宿</div>
+<div class="aCompass" aria-hidden="true">N<svg viewBox="0 0 32 36" width="26"><path d="M16 1L5 34L16 26Z" fill="#174937"/><path d="M16 1L27 34L16 26Z" fill="#8ca799"/></svg></div>
+<div class="aTools">
+<button id="in" data-icon="plus" aria-label="放大"></button>
+<button id="out" data-icon="minus" aria-label="縮小"></button>
+<button id="reset" data-icon="reset" aria-label="重設視野"></button>
+<button id="layer" data-icon="layer" aria-label="切換行政區底圖"></button>
+<button id="info" data-icon="info" aria-label="圖資來源" aria-controls="sources" aria-expanded="false"></button>
+</div>
+<div id="sources" class="aInfo" hidden><button aria-label="關閉" id="close" data-icon="x"></button><b>地圖資料</b>
+<p>縣界採用 g0v twgeojson 2010 圖資，桃園已更新名稱。地形採用 Mapzen Terrain Tiles / Skadi 高程資料，山峰、道路與水系取自 OpenStreetMap。</p>
+<p>床位資料取自臺灣登山申請一站式服務網，五分鐘內可重用查詢結果，歷史資料會另標日期。費率依各管理單位公告，本站訂單僅模擬。名錄來自國家公園署、林業保育署及健行筆記。設施依座標歸入各縣市，部分登山口位於鄰縣。地圖僅供探索，不適用於登山導航。</p></div>
+<div class="aCredits"><a href="https://github.com/g0v/twgeojson" target="_blank" rel="noreferrer">g0v</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noreferrer">Mapzen</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a></div>
+</section>
+</main>
+</body></html>

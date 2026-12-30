@@ -1,0 +1,51 @@
+[data-kind="登山山屋"]{--ink:#124f3c;--tint:#e2f1ea}
+[data-kind="避難設施"]{--ink:#865f32;--tint:#f6eddf}
+[data-kind="園區住宿"]{--ink:#326379;--tint:#e2eff6}
+.aKinds button:not([data-kind=""]){display:flex;align-items:center;justify-content:center;gap:5px;background:var(--tint);color:var(--ink);font-weight:600}
+.aKinds button:not([data-kind=""])::before{content:"";height:8px;width:8px;border-radius:50%;background:currentColor}
+.aKinds button.active:not([data-kind=""]){color:white;background:var(--ink)}
+.aKinds button:not(.active):hover{box-shadow:inset 0 0 0 1.5px currentColor;background:var(--tint,#eff4ef)}
+.aRow[data-kind] svg:first-child{color:white;background:var(--ink);padding:5px;width:27px;height:27px;border-radius:50%}
+.aRow[data-kind] small{color:var(--ink)}
+.aHero .heroBar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:5px}
+.heroBar #account{padding:5px 10px;border-radius:24px;border:1px solid #ffffff96;background:#0b362fc4;font-size:13px;white-space:nowrap}
+.heroBar #account:hover{border-color:white;background:#24584b}
+.heroBar #wordmark,.heroBar #account,.heroBar #back{margin:0}
+.booking button.quick{background:#154f40;color:white;font-weight:600;padding:12px}
+.booking button.quick:hover{background:#216552}
+@media(max-width:370px){.aKinds button:not([data-kind=""]){gap:3px;font-size:13px}.aKinds{padding-inline:8px}.heroBar #wordmark{letter-spacing:.06em}}
+.calReason{color:#855725}
+#applicant{width:min(470px,94vw);max-height:92dvh;border:0;border-radius:19px;margin:auto;padding:0;background:#fff;color:#183f34;box-shadow:0 20px 64px #122f2530;overscroll-behavior:contain;scrollbar-width:thin}
+#applicant::backdrop{background:#142e2b59;backdrop-filter:blur(3px)}
+.formHead{background:#edf5ef;padding:19px 24px 16px;border-bottom:1px solid #dae8e0;position:sticky;top:0;z-index:1}
+.formHead small{color:#47695a;font-weight:600;letter-spacing:.07em;font-size:13px}
+.formHead h2{font-size:23px;margin:2px 0 0}
+.formHead .dismiss{float:right;background:white;width:34px;height:34px;border-radius:50%;font-size:23px;line-height:1}
+#applicant .pad{padding:18px 24px 22px}
+#applicant label{font-size:14px;font-weight:600;min-width:0}
+#applicant input:not([type=checkbox]){width:100%;height:41px;display:block;color:#153f32;background:white;border-radius:8px;border:1px solid #becfc5;padding:7px 9px;margin-top:4px;font:normal 16px system-ui;min-width:0;box-sizing:border-box}
+#applicant :focus-visible{outline:2px solid #3a836a;outline-offset:2px}
+#applicant .pairs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#applicant .full{grid-column:1/-1}
+#applicant p,#applicant [role=status]{font-size:13px;line-height:1.65;color:#566b61;margin:10px 0}
+#applicant .warn{background:#fff6e6;border-radius:8px;padding:10px 12px;color:#795227}
+#applicant .remember{display:flex;align-items:center;gap:6px;margin-top:14px}
+#applicant input[type=checkbox]{height:16px;width:16px;accent-color:#154f40}
+#applicant [role=status]:empty{display:none}
+#applicant [role=status]{color:#165f48;font-weight:600}
+#applicant .proceed{background:#164d3e;color:white;text-decoration:none;display:block;width:100%;font-size:16px;text-align:center;padding:12px 8px;border-radius:10px;font-weight:600;margin-top:16px}
+#applicant .proceed:disabled{opacity:.6}
+#applicant .proceed:hover{background:#21634e}
+#applicant details{font-size:14px;padding:8px 0;color:#1d5849}
+#applicant summary{cursor:pointer;font-weight:600}
+#applicant a:not(.proceed){color:#1b624c;text-decoration:underline;text-underline-offset:3px}
+.accountActions{display:flex;align-items:center;justify-content:space-between;font-size:14px;margin-top:18px}
+#deleteCard{color:#994e32}
+#copyRows{margin:12px 0}
+#copyRows button{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid #dfebe5;font-size:14px;width:100%;text-align:left}
+#copyRows button:hover{background:#ecf6ee}
+#copyRows span{color:#527263;width:75px}
+#copyRows b{overflow-wrap:anywhere;flex:1}
+#copyRows em{font-size:13px;font-style:normal;color:#186047}
+#revise{font-weight:600;padding:4px}
+@media(max-width:430px){#applicant .pad,.formHead{padding:15px}.tripBlock .pairs{grid-template-columns:1.28fr 1fr!important}}

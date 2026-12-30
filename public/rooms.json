@@ -1,0 +1,227 @@
+{
+  "七卡山莊": {
+    "id": "10",
+    "group": 1,
+    "capacity": 106
+  },
+  "三六九山莊": {
+    "id": "13",
+    "group": 1,
+    "capacity": 106
+  },
+  "翠池山屋": {
+    "id": "17",
+    "group": 1,
+    "capacity": 12
+  },
+  "桃山山屋": {
+    "id": "58",
+    "group": 1,
+    "capacity": 19
+  },
+  "新達山屋": {
+    "id": "63",
+    "group": 1,
+    "capacity": 34
+  },
+  "九九山莊": {
+    "id": "68",
+    "group": 1,
+    "capacity": 70
+  },
+  "中霸山屋": {
+    "id": "304",
+    "group": 1,
+    "capacity": 12
+  },
+  "瓢簞山屋": {
+    "id": "671",
+    "group": 1,
+    "capacity": 15
+  },
+  "油婆蘭山屋": {
+    "id": "670",
+    "group": 1,
+    "capacity": 15
+  },
+  "雪北山屋": {
+    "id": "85",
+    "group": 1,
+    "capacity": 25
+  },
+  "素密達山屋": {
+    "id": "83",
+    "group": 1,
+    "capacity": 24
+  },
+  "霸南山屋": {
+    "id": "79",
+    "group": 1,
+    "capacity": 15
+  },
+  "黑水塘山屋": {
+    "id": "124",
+    "group": 4,
+    "capacity": 6
+  },
+  "成功山屋": {
+    "id": "125",
+    "group": 4,
+    "capacity": 34
+  },
+  "成功二號堡": {
+    "id": "126",
+    "group": 4,
+    "capacity": 8
+  },
+  "奇萊山屋": {
+    "id": "127",
+    "group": 4,
+    "capacity": 40
+  },
+  "雲稜山屋": {
+    "id": "149",
+    "group": 4,
+    "capacity": 65
+  },
+  "審馬陣山屋": {
+    "id": "151",
+    "group": 4,
+    "capacity": 10
+  },
+  "南湖山屋": {
+    "id": "152",
+    "group": 4,
+    "capacity": 38
+  },
+  "鋸東避難小屋": {
+    "id": "626",
+    "group": 4,
+    "capacity": 14
+  },
+  "屏風避難山屋": {
+    "id": "627",
+    "group": 4,
+    "capacity": 28
+  },
+  "磐石中峰避難小屋": {
+    "id": "691",
+    "group": 4,
+    "capacity": 12
+  },
+  "三叉營地避難小屋": {
+    "id": "692",
+    "group": 4,
+    "capacity": 12
+  },
+  "大理石營地避難小屋": {
+    "id": "693",
+    "group": 4,
+    "capacity": 12
+  },
+  "排雲山莊": {
+    "id": "3",
+    "group": 6,
+    "capacity": 136
+  },
+  "圓峰山屋": {
+    "id": "4",
+    "group": 6,
+    "capacity": 15
+  },
+  "樂樂山屋": {
+    "id": "222",
+    "group": 6,
+    "capacity": 12
+  },
+  "觀高山屋": {
+    "id": "727",
+    "group": 6,
+    "capacity": 42
+  },
+  "中央金礦山屋": {
+    "id": "224",
+    "group": 6,
+    "capacity": 20
+  },
+  "白洋金礦山屋": {
+    "id": "225",
+    "group": 6,
+    "capacity": 12
+  },
+  "大水窟山屋": {
+    "id": "228",
+    "group": 6,
+    "capacity": 20
+  },
+  "塔芬谷山屋": {
+    "id": "229",
+    "group": 6,
+    "capacity": 20
+  },
+  "轆轆谷山屋": {
+    "id": "230",
+    "group": 6,
+    "capacity": 20
+  },
+  "拉庫音溪山屋": {
+    "id": "232",
+    "group": 6,
+    "capacity": 20
+  },
+  "馬博山屋": {
+    "id": "233",
+    "group": 6,
+    "capacity": 20
+  },
+  "馬利加南山屋": {
+    "id": "234",
+    "group": 6,
+    "capacity": 20
+  },
+  "馬布谷山屋": {
+    "id": "235",
+    "group": 6,
+    "capacity": 20
+  },
+  "瓦拉米山屋": {
+    "id": "7",
+    "group": 6,
+    "capacity": 24
+  },
+  "抱崖山屋": {
+    "id": "215",
+    "group": 6,
+    "capacity": 16
+  },
+  "大分山屋": {
+    "id": "237",
+    "group": 6,
+    "capacity": 20
+  },
+  "庫哈諾辛山屋": {
+    "id": "239",
+    "group": 6,
+    "capacity": 24
+  },
+  "天池山莊": {
+    "id": "B80BDDE7-8F9D-4008-9FA8-81B0D5F4492F",
+    "group": 0,
+    "capacity": null
+  },
+  "向陽山屋": {
+    "id": "C578142E-AE41-41B2-8169-39D8A8462F37",
+    "group": 0,
+    "capacity": null
+  },
+  "嘉明湖山屋": {
+    "id": "60D5A789-676C-47D6-8F6D-2B991A5D730D",
+    "group": 0,
+    "capacity": null
+  },
+  "檜谷山莊": {
+    "id": "A589B1FE-0296-478E-ADB5-99ACCF2DCC25",
+    "group": 0,
+    "capacity": null
+  }
+}

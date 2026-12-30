@@ -1,0 +1,19 @@
+{
+  "name": "taiwan-hut-finder",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node server.mjs",
+    "dev": "node build.mjs && node server.mjs",
+    "test": "node build.mjs && node test.mjs && node integration.mjs"
+  },
+  "dependencies": {
+    "@seald-io/nedb": "^4.1.2",
+    "express": "^5.3.0",
+    "gsap": "^3.15.1",
+    "leaflet": "^1.9.4",
+    "mongodb": "^6.22.0",
+    "vue": "^3.5.48"
+  }
+}

@@ -1,0 +1,63 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>課堂驗收｜山屋有位</title>
+<link rel="stylesheet" href="/home.css">
+<style>
+main{margin:auto;padding:36px 5%;max-width:1180px}section{border-top:1px solid #baccbf;padding:24px 0}h1{font-size:clamp(30px,5vw,54px)}h2{font-size:24px;margin-bottom:8px}a{text-decoration:underline}button{margin:5px 4px 5px 0;padding:9px 16px}output{display:block;padding:14px 16px;background:#e2eee6;margin:12px 0;border-radius:10px;overflow-wrap:anywhere}#box{width:100%;overflow:hidden;background:#dce4db;border-radius:12px}iframe{border:0;transform-origin:top left}code{overflow-wrap:anywhere}p{max-width:53em}
+</style>
+<main><a href="/#entry">← 回山屋有位</a><h1>課堂驗收</h1><p>依《2026 網站設計需求》第 2 頁逐項操作。下方載入實際首頁，所有測量都在你的瀏覽器進行。</p>
+<section><h2>01　響應式網頁</h2><p>切換尺寸，確認手機版地圖在清單上方，桌面版左右並排。畫面會等比例縮小，數值為縮小前的內容寬度。</p>
+<div id="modes"><button data-w="390">手機 390</button><button data-w="768">平板 768</button><button data-w="1366">桌面 1366</button></div>
+<output id="size">正在載入首頁…</output><div id="box"><iframe title="即時首頁預覽" width="1366" height="850" id="demo"></iframe></div>
+</section>
+<section><h2>02　Vue 與伺服器資料庫</h2>
+<p>先看本站實際使用的後端。按下收藏後，頁面會重新載入上方首頁，核對 Vue 重新讀到的收藏狀態。再次按下可還原。</p>
+<output id="db">正在讀取…</output><button id="star" disabled>讀取七卡山莊</button> <a href="/api/explore" target="_blank">查看 API 回傳的 JSON ↗</a>
+<p>課程原始碼用 Node.js、Express 與 NeDB，可改接 MongoDB。私人預覽使用 Worker 與 D1。要驗收指定後端，請在解壓後的資料夾依序執行 <code>npm ci</code>、<code>npm test</code>、<code>npm run dev</code>，再開啟 <code>http://localhost:4173/verify.html</code>。</p></section>
+<section><h2>03　GSAP 滾動視差動畫</h2><p>捲動上方預覽或按下測試，觀察背景和標題的位移。若裝置設定為減少動態效果，動畫會停用。</p>
+<button id="motion">測試視差</button><button id="reset">回到頂端</button><output id="values">等待載入</output></section>
+<section><h2>加分　Leaflet 互動地圖</h2><p>在預覽中選擇分類，觀察地圖標點隨清單改變。點擊標點進入地形圖，再於地圖上分次往下滾，依序回到縣市、全臺與入口首頁。</p><a href="/#explore">到完整首頁操作 ↗</a></section>
+</main>
+<script>
+const $=s=>document.getElementById(s),demo=$('demo'),box=$('box'),star=$('star'),nameOfHut='七卡山莊';
+let active=false,expected=null,loaded=false;
+function fit(){
+ const r=Math.min(1,box.clientWidth/Number(demo.width));demo.style.transform='scale('+r+')';box.style.height=demo.height*r+'px';
+ const doc=demo.contentDocument;if(!doc?.querySelector('.cols'))return;
+ const root=doc.documentElement;
+ $('size').textContent='視窗 '+demo.width+' px　可視寬 '+root.clientWidth+' px　內容寬 '+root.scrollWidth+' px　'+(root.scrollWidth<=root.clientWidth?'無橫向溢出':'出現橫向溢出')+'　'+(doc.defaultView.getComputedStyle(doc.querySelector('.cols')).gridTemplateColumns.split(' ').length===1?'單欄':'雙欄');
+}
+function mode(w){
+ demo.width=w;demo.height=w==390?844:w==768?980:850;
+ for(const b of document.querySelectorAll('[data-w]'))b.setAttribute('aria-pressed',b.dataset.w==w);
+ requestAnimationFrame(fit)
+}
+for(const b of document.querySelectorAll('[data-w]'))b.onclick=()=>mode(b.dataset.w);
+new ResizeObserver(fit).observe(box);
+function show(){
+ const win=demo.contentWindow,doc=demo.contentDocument;
+ if(!doc?.querySelector('.sky'))return;
+ const y=q=>Math.round(new DOMMatrix(win.getComputedStyle(doc.querySelector(q)).transform).m42);
+ $('values').textContent=win.matchMedia('(prefers-reduced-motion: reduce)').matches?'此裝置已啟用減少動態效果':'捲動 '+Math.round(win.scrollY)+' px　山景位移 '+y('.sky')+' px　標題位移 '+y('.copy')+' px';
+}
+async function read(){
+ const r=await fetch('/api/explore',{cache:'no-store'});if(!r.ok)throw Error();
+ const d=await r.json();active=d.saved.includes(nameOfHut);
+ const vue=demo.contentDocument.querySelector('[aria-label="取消收藏七卡山莊"]')?true:demo.contentDocument.querySelector('[aria-label="收藏七卡山莊"]')?false:null;
+ $('db').textContent=d.engine+'　｜　'+d.items.length+' 處住宿　｜　七卡山莊'+(active?'已收藏':'未收藏')+(expected===null?'':expected===active&&vue===active?'　｜　重新載入後，Vue 與資料庫一致':'　｜　未確認同步，請重新整理');
+ star.textContent=active?'取消收藏七卡山莊':'收藏七卡山莊';star.disabled=false;expected=null;
+}
+function fail(){$('db').textContent='無法驗證，請重新整理後再試。'}
+demo.onload=async()=>{
+ if(!demo.contentDocument?.querySelector('.sky')){if(loaded)demo.src='/';return}
+ loaded=true;const win=demo.contentWindow;demo.contentDocument.querySelectorAll('a[href^="/map.html"]').forEach(a=>a.target='_top');
+ win.addEventListener('scroll',()=>requestAnimationFrame(show));win.addEventListener('resize',fit);
+ for(let i=0;i<50&&!demo.contentDocument.querySelector('.heart');i++)await new Promise(r=>setTimeout(r,100));
+ fit();show();read().catch(fail);
+};
+star.onclick=async()=>{
+ star.disabled=true;
+ try{const r=await fetch('/api/explore',{method:'PUT',headers:{'content-type':'application/json','X-Hut-Action':'star'},body:JSON.stringify({name:nameOfHut,active:!active})});if(!r.ok)throw Error();expected=!active;$('db').textContent='重新載入首頁中…';demo.src='/'}catch{fail()}
+};
+$('motion').onclick=()=>{demo.contentWindow.scrollTo(0,490);setTimeout(show,300)};
+$('reset').onclick=()=>{demo.contentWindow.scrollTo(0,0);setTimeout(show,300)};
+mode(innerWidth<650?390:1366);demo.src='/';
+</script></html>

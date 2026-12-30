@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>山屋有位｜臺灣山屋與床位地圖</title>
+<link rel="icon" href="/hut.svg"><link rel="stylesheet" href="/vendor/leaflet.css"><link rel="stylesheet" href="/home.css">
+<script src="/vendor/vue.global.prod.js"></script><script src="/vendor/gsap.min.js"></script><script src="/vendor/ScrollTrigger.min.js"></script><script src="/vendor/leaflet.js"></script><script type="module" src="/home.js"></script></head>
+<body><main id="app">
+<section class="hero" id="entry"><div class="sky"></div><nav><strong><svg viewBox="0 0 48 48" width="39" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M5 32 16 13l6 10 6-13 15 22M15 30l9-7 9 7m-15-2v9h12v-9M24 37v-5"/></svg>山屋有位</strong><a href="#explore" @click="only=true">我的收藏</a><a href="/map.html?action=orders">訂單紀錄</a><a class="pill" href="/map.html">地圖訂房 ↗</a></nav>
+<div class="copy"><small>TAIWAN　/　HUT FINDER</small><h1>今晚，住進山裡。</h1><p>從雪山到玉山，在同一張地圖上查床位、看費用，<br>為下一段山路找個落腳處。</p>
+<a class="cta" href="/map.html?action=search">依日期找空床　 →</a><a class="browse" href="#explore" @click="only=false">探索住宿 ↓</a></div>
+<div class="foot"><span>↓　往下探索</span>課程作品　／　訂房為模擬操作</div></section>
+<section id="explore"><small>01　/　STAY DIRECTORY</small><h2>探索住宿</h2>
+<div v-cloak><div class="filters"><input type="search" v-model="q" placeholder="搜尋山屋、縣市或管理單位" aria-label="搜尋住宿">
+<button v-for="(color,label) in colors" :aria-pressed="type===label" @click="type=label"><i v-if="color" :style="{background:color}"></i>{{label}}</button>
+<button @click="only=!only" :aria-pressed="only">♡ 收藏 {{saved.length}}</button></div>
+<p role="status">{{error || (busy?'讀取中…':'符合條件的住宿共 '+results.length+' 處')}} <button v-if="error" @click="init">重新載入</button></p>
+<div class="cols"><aside><div id="overview"></div><a href="/map.html">開啟完整地形圖與床位月曆 ↗</a></aside>
+<div><div class="row" v-for="h in results.slice(0,max)" :key="h.name" @mouseenter="focusPin(h)" @mouseleave="clearPin(h)">
+<a :href="link(h)"><span><em><i :style="{background:colors[h.kind]}"></i>{{h.county}}　{{h.kind}}</em>{{h.name}}</span><b>{{fee(h)}}　›</b></a>
+<button class="heart" :aria-label="(saved.includes(h.name)?'取消收藏':'收藏')+h.name" :disabled="saving" @click="star(h)">{{saved.includes(h.name)?'♥':'♡'}}</button></div>
+<button v-if="results.length>max" @click="max+=8">查看更多 ↓</button><button v-if="!busy&&!results.length" @click="only=false;q='';type='全部'">清除篩選，查看全部</button>
+</div></div></div></section>
+<footer><a target="_top" href="/verify.html">課堂驗收 ↗</a>　　山屋有位　／　課程展示，請使用虛構資料。歷史床位僅供參考，實際申請請至 <a href="https://hike.taiwan.gov.tw/">臺灣登山申請一站式服務網 ↗</a></footer></main></body></html>

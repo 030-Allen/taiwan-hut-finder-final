@@ -1,0 +1,188 @@
+.heroBar .actions{display:flex;gap:6px;align-items:center;margin-left:auto}
+.heroBar .actions #history,.heroBar .actions #account{margin:0;gap:4px;background:#10382ec4;border:1px solid #ffffff87;padding:5px 9px;border-radius:18px;font-size:13px;color:white;white-space:nowrap}
+.heroBar .actions #history:hover,.heroBar .actions #account:hover{border-color:white;background:#205848}
+.heroBar #account span{display:none}
+.heroBar #wordmark{font-size:11px;letter-spacing:.11em}
+.heroBar #wordmark svg{width:26px}
+.aSearch{margin:16px 17px 10px}
+#findBeds{display:flex;align-items:center;gap:10px;justify-content:space-between;width:calc(100% - 34px);margin:0 17px 14px;background:#175744;color:#fff;padding:12px 13px;border-radius:11px;font-size:15px;text-align:left;line-height:1.5}
+#findBeds>span:first-of-type{flex:1;display:flex;align-items:center;justify-content:space-between;gap:3px}
+#findBeds small{font-size:12px;color:#e6f5e9;background:#ffffff1c;border-radius:6px;padding:2px 5px}
+#findBeds:hover,.rPrimary:hover,.aDetail .rPrimary:hover,.miniBook:hover{background:#216b54}
+.stayControls,.guestFields,.refine{display:grid;gap:10px;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr) minmax(0,1fr)}
+.stayControls label,.guestFields label{font-size:13px;font-weight:600;color:#506a61;min-width:0}
+.stayControls input,.stayControls select,.refine select,.guestFields input{width:100%;min-width:0;height:42px;color:#173e34;background:#fff;border:1px solid #bfd1c9;border-radius:9px;padding:5px 8px;font-size:15px;display:block;font-weight:500;margin-top:4px}
+.stockLine,.nearHead,.quote,.guestHead,.receiptStatus,.footLinks,.receiptInfo>div,.orderRow>div{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.stockLine{margin:8px 0 18px;font-size:13px;color:#51695e}
+.nearHead{font-size:14px;margin-bottom:7px}
+.nearHead small{font-size:12px}
+.quote{margin:14px 0 9px;font-size:14px}
+.quote strong{font-size:20px}
+.aDetail .simNote,.rNote{font-size:13px;line-height:1.6;color:#5e7168;margin:12px 0 3px}
+.rPrimary,.rSecondary,.aDetail .rPrimary,.aDetail .rSecondary{border-radius:10px;width:100%;font-size:15px;font-weight:650;background:#145441;color:white;padding:11px 8px;margin:8px 0 0;display:block}
+.rSecondary,.aDetail .rSecondary{color:#1a5643;background:#eef5f1}
+.rSecondary:hover,.aDetail .rSecondary:hover,.shortcuts button:hover,.orderRow:hover,.result:hover,.otherDates button:hover{background:#e5f1e9}
+.otherDates{display:flex;flex-wrap:wrap;gap:5px}
+.otherDates small{width:100%}
+.otherDates button,.shortcuts button{font-size:13px;width:auto;background:#f0f6f1;padding:6px 9px;border-radius:16px;color:#205741;margin:0}
+#reserve{margin:auto;padding:0;width:min(470px,95vw);border:0;border-radius:20px;color:#163e32;box-shadow:0 20px 80px #05291c33;max-height:94dvh;scrollbar-width:thin;overscroll-behavior:contain}
+#reserve.wide{width:min(580px,95vw)}
+#reserve::backdrop{background:#102d284f;backdrop-filter:blur(3px)}
+#reserve header{position:sticky;top:0;z-index:1;padding:17px 24px;background:linear-gradient(95deg,#103d32f7,#143e32c7 64%,#103b31a1),url(/hero.png) center 54%/cover;color:#fff}
+#reserve header span{font-size:13px;font-weight:550;letter-spacing:.08em;color:#def0e5}
+#reserve header h2{margin-top:3px;font-size:23px;letter-spacing:.02em}
+.rClose{float:right;color:#fff;font-size:24px;line-height:1;width:34px;height:34px;border-radius:50%;background:#ffffff21;border:1px solid #ffffff8a}
+.rClose:hover{background:#ffffff3a}
+.rBody{padding:18px 24px 21px}
+.shortcuts{display:flex;gap:6px;margin:12px 0 15px}
+.refine{grid-template-columns:repeat(3,minmax(0,1fr))}
+.refine select{font-size:14px;height:37px}
+.resultMeta{font-size:14px;margin:15px 0 6px;color:#416052}
+.results,.orderList{max-height:clamp(175px,42dvh,490px);overflow:auto;scrollbar-width:thin;scrollbar-color:#bbd0c5 white}
+.result{display:flex;align-items:center;gap:14px;border-top:1px solid #e5ece8;padding:10px 5px}
+.locate,.tripSummary>div{display:flex;align-items:center;gap:11px}
+.locate{flex:1;text-align:left;padding:0}
+.locate:hover b{text-decoration:underline;text-underline-offset:3px}
+.locate i,.tripSummary i{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--ink);color:white}
+.locate small,.orderRow small,.stayDates small{display:block}
+.result strong{font-size:15px;white-space:nowrap}
+.miniBook{font-size:14px;background:#175744;color:#fff;padding:7px 13px;border-radius:8px;flex:none}
+.rEmpty{padding:24px 10px;color:#597166;text-align:center;font-size:15px}
+.tripSummary{padding:15px 17px;border-radius:14px;background:#f3f7f3;border:1px solid #dce8df}
+.tripSummary h3{font-size:18px}
+.tripSummary .stayDates{justify-content:space-between;margin:12px 0;font-size:15px}
+.stayDates span{color:#66887a}
+.cost{justify-content:space-between;padding-top:10px;border-top:1px dashed #bdcdc2;font-size:14px}
+.cost b{font-size:20px}
+.guestFields{grid-template-columns:1fr 1fr}
+.guestFields input{height:40px;font-size:16px}
+.guestHead{margin:17px 0 9px}
+.guestHead button,.footLinks button{font-size:14px;color:#155f4b;font-weight:600;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.rError{font-size:14px;color:#9a4023;margin:10px 0}
+.rError:empty{display:none}
+.dual{display:grid;grid-template-columns:1fr 1.45fr;gap:10px;margin-top:8px}
+.orderRow{width:100%;text-align:left;padding:13px 8px;color:#517264;border-bottom:1px solid #e4eee6;font-size:14px}
+.orderRow>div{margin-bottom:5px}
+.orderRow b,.orderRow strong{color:#163e32}
+.orderRow b{font-size:17px}
+.receiptStatus{margin-bottom:14px;font-size:14px}
+.status{padding:3px 10px;border-radius:16px;background:#dcf0e4;font-weight:650;color:#105a3c;font-size:13px}
+.status.void{color:#865639;background:#f7ede3}
+.receiptInfo{margin:12px 0 0}
+.receiptInfo>div{font-size:14px;color:#4a635b;padding:7px 0;border-bottom:1px solid #eef2ee}
+.receiptInfo b{max-width:73%;text-align:right;color:#223f35;overflow-wrap:anywhere}
+.footLinks{margin-top:10px}
+#voidOrder{color:#a0462b}
+.rPrimary.danger{background:#a0462b}
+@media(min-width:761px) and (max-width:960px){
+ .heroBar #wordmark{font-size:10px;letter-spacing:0;gap:3px}
+ .heroBar #wordmark svg{width:20px}
+ #findBeds{width:calc(100% - 24px);margin:0 12px 10px;padding:10px 7px;font-size:14px;gap:6px}
+ .aSearch{margin:12px}
+ .simPane .stayControls{grid-template-columns:minmax(117px,2fr) 1fr 1fr;gap:3px}
+ .simPane .stayControls :is(input,select){font-size:13px;padding:2px}
+}
+@media(max-width:440px){
+ #reserve .rBody,#reserve header{padding:14px}
+ .result{gap:7px;padding-inline:0}
+ .result strong,.locate{font-size:14px}
+ .locate{gap:5px}.locate i{width:27px;height:27px}
+ .miniBook{padding:7px 9px}
+ .refine,.stayControls{gap:5px}
+ .stayControls{grid-template-columns:minmax(128px,1.8fr) 1fr 1fr}
+ .stayControls select,.stayControls input,.refine select{padding:4px;font-size:14px}
+ .shortcuts button{font-size:12px;padding:6px 8px}
+ .tripSummary{padding:11px}
+ .tripSummary .stayDates{font-size:13px;gap:4px}
+ .guestFields label:nth-child(3),.guestFields label:last-child{grid-column:1/-1}
+}
+@media(max-height:680px) and (min-width:761px){
+ #findBeds{margin-bottom:10px;padding-block:9px}
+ .aHero{min-height:108px;padding-block:10px}
+ .aSearch{height:40px;margin-block:10px}
+ .aKinds{padding-bottom:7px}
+ .foot{display:none}
+}
+@media print{
+ body>.atlas,body>#applicant,#reserve .dual,#reserve .footLinks,.rClose{display:none!important}
+ #reserve[open]{position:static;display:block;max-height:none;box-shadow:none;width:100%}
+ #reserve header,#reserve header span{color:#173d36;background:white}
+ #reserve::backdrop{background:white}
+}
+#matchStay{width:100%;border:1px solid #bfd1c9;border-radius:9px;margin:10px 0 0;height:37px;font:inherit;font-size:15px;padding:5px 11px;color:#153d33;background:white}
+#reserve .otherDates{margin-top:12px;justify-content:center}
+.wide .results{max-height:clamp(158px,calc(90dvh - 430px),450px)}
+@media(min-width:1200px){.heroBar #account span{display:inline}}
+/* Combined calendar and checkout */
+.unified .stayControls{gap:6px;grid-template-columns:minmax(135px,2fr) 1fr 1fr}
+.unified .stayControls :is(input,select){padding:4px;font-size:14px;height:39px}
+.wheelHelp,.extraBed,.recentStatus,.feeLine{font-size:13px;line-height:1.6;color:#50695f;margin-top:6px}
+.recentStatus{color:#875114}
+.recentStatus:empty{display:none}
+.aDetail .feeLine a,.aDetail .feeLine a:hover,.feeLine a,.moreInfo a,.footLinks a{display:inline;width:auto;padding:0;margin:0;background:none;color:#146345;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.availabilityCard .calMeta,.availabilityCard .calHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:3px 0 6px}
+.availabilityCard .calMeta .sync,.availabilityCard .calHead button{margin:0;width:auto;padding:3px 9px;line-height:1.5;background:#edf5ef;color:#1a5841;border-radius:8px}
+.availabilityCard .calHead button{font-size:22px;padding:0 12px}
+.availabilityCard .calHead button:hover,.sync:hover,.reuse:hover{box-shadow:inset 0 0 0 1px #89ac9b}
+.availabilityCard button:disabled{opacity:.42;cursor:default}
+.availabilityCard .inRange{box-shadow:inset 0 0 0 1px #73a78c}
+.availabilityCard .calGrid button[aria-pressed=true]{background:#175441;color:white;box-shadow:none}
+.availabilityCard .quote{background:#f0f6f2;border-radius:10px;padding:9px 10px;margin:8px 0;flex-wrap:wrap}
+.availabilityCard .quote strong{font-size:17px}
+.rBody .result strong,.rBody .cost b{max-width:36%;white-space:normal;text-align:right;overflow-wrap:anywhere}
+.otherRooms,.moreInfo{font-size:14px;line-height:1.65;margin:12px 0;color:#345947}
+.otherRooms summary,.moreInfo>summary{padding:10px 12px;font-weight:600;cursor:pointer;color:#1a5340;background:#f0f6f2;border-radius:9px}
+.otherRooms button{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 4px;border-bottom:1px solid #e6efe8;width:100%;color:#4e6a5e}
+.otherRooms button:hover,.moreInfo>summary:hover{background:#e8f3eb}
+#traveller .moreInfo p{font-size:13px;margin:9px 0;color:#53675c}
+#traveller .moreInfo .guestFields{margin:10px 0 14px}
+#traveller .moreInfo .moreInfo{border-left:2px solid #d3e6db;padding-left:8px}
+#traveller .guestFields label{grid-column:auto;align-self:end}
+#traveller .guestFields .long{grid-column:1/-1}
+#traveller small{font-weight:500;color:#637a70;font-size:12px}
+#traveller .must{color:#a0451b}
+#traveller input{scroll-margin-top:115px}
+#traveller select,.reuse{color:#175740;border:1px solid #bdd5c7;border-radius:9px;background:white;padding:5px 8px;margin:6px 0 0 6px;font-size:14px}
+.tick{display:flex;gap:9px;align-items:center;cursor:pointer;color:#175440;font-size:15px;font-weight:600;margin:15px 0 8px}
+.tick input{accent-color:#175441;width:18px;height:18px;flex-shrink:0}
+.savedInfo,.finalNotice{background:#e9f6ed;color:#134a35;padding:10px 12px;line-height:1.6;border-radius:9px;font-size:14px;margin:12px 0 2px}
+.finalNotice{color:#7c5017;background:#fff5df}
+@media(max-width:440px){#traveller .guestFields{grid-template-columns:1fr}.result small{font-size:12px}.result strong{font-size:13px}.result .locate i{display:none}.stayDates strong{font-size:12px}}
+.reviewCard{margin:12px 0;padding:13px;border:1px solid #aacbbd;border-radius:10px}
+.reviewCard summary{cursor:pointer;font-size:15px;line-height:1.7}
+.reviewCard summary span{float:right;text-decoration:underline;color:#156445;font-size:14px}
+#traveller .reviewCard summary small{white-space:pre-line;display:block;font-size:14px;overflow-wrap:anywhere;color:#335646}
+.reviewCard[open] summary small{display:none!important}
+#traveller .prepCount{margin-left:6px;white-space:nowrap;color:#536759}
+#traveller .prepCount:before{content:'· ';color:#8a9a90}
+.foot:not([hidden]){display:block;padding:0}
+#priceList{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 20px;color:#174c3d;font-size:15px;font-weight:650}
+#priceList:hover{background:#e8f4eb}
+#priceList span,.aRow .rowPrice{font-size:13px;color:#4c6d60;font-style:normal;font-weight:500}
+.aRow .rowPrice{display:block;margin-top:3px}
+.priceFilters{display:flex;gap:8px}
+.priceFilters input,.priceFilters select,.tariffPicker select{min-width:0;font:inherit;font-size:14px;background:#fff;padding:9px;border-radius:9px;border:1px solid #bed3c7;color:#214e3f}
+.priceFilters input{flex:1}
+.priceFilters select{max-width:50%}
+.rateList{max-height:min(56dvh,525px);overflow:auto;margin-top:14px;scrollbar-width:thin}
+.rateList button{width:100%;display:flex;align-items:center;text-align:left;color:#183f32;padding:12px 6px;border-top:1px solid #e2ece7;font-size:16px;font-weight:600;gap:8px;justify-content:space-between}
+.rateList button:hover{background:#eff7f2}
+.rateList small{display:block;font-size:13px;font-weight:400;color:#577067;margin-top:3px}
+.rateList b{font-size:14px;text-align:right;color:#84531d}
+.rateList .g1{color:#1b5744}
+.rateList .g2{border-radius:8px;background:#e5f5eb;color:#126145;padding:4px 8px}
+.roomRates{margin-top:15px}
+.tariffPicker,.rateUnit{font-size:13px;color:#496659;line-height:1.55}
+.tariffPicker{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.tariffPicker select{padding:5px 12px}
+.roomRates table{width:100%;border-collapse:collapse;font-size:13px;color:#22453b;font-variant-numeric:tabular-nums;margin-top:9px}
+.roomRates th,.roomRates td{padding:9px 4px;border-bottom:1px solid #e1ede6;text-align:right;white-space:nowrap}
+.roomRates th:first-child{white-space:normal;text-align:left}
+.roomRates thead th{background:#edf5ef}
+.roomRates th[scope=row]{font-weight:500}
+.aDetail .roomRates a,.aDetail .roomRates a:hover{display:inline;background:none;color:#166249;padding:0;margin:0;font:inherit}
+.aDetail .roomRates a:hover{text-decoration:underline}
+.shelterAction{margin:10px 0 6px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px}
+.shelterAction b{font-size:14px;color:#175441}
+.aDetail .shelterAction .rPrimary{width:auto;flex:1;min-width:114px;margin:0;padding:10px 6px}
+.permitNote{background:#f8f4ea;border-radius:8px;padding:9px 10px;color:#604f30}
